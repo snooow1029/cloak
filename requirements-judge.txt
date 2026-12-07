@@ -1,0 +1,6 @@
+# Judge venv (`.venv_af3` in the run scripts): Qwen3.5-9B needs transformers>=5 (evaluation/judge_qwen35.py).
+# The vLLM path (evaluation/judge_qwen35_vllm.py) additionally needs vllm.
+torch>=2.6
+transformers>=5.0
+accelerate>=0.30
+# vllm>=0.30                   # optional: evaluation/judge_qwen35_vllm.py

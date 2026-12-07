@@ -1,0 +1,11 @@
+# Kimi-Audio venv (`.venv_kimi`). Also run third_party/setup_kimia_infer.sh and
+#   pip install -r third_party/Kimi-Audio/requirements.txt
+torch==2.6.0
+torchaudio==2.6.0
+transformers==4.48.3
+flash-attn==2.7.4.post1        # Kimi-Audio's LM; build matching your CUDA/torch
+librosa>=0.10
+soundfile>=0.12
+scipy>=1.11
+huggingface_hub>=0.23
+tqdm>=4.66

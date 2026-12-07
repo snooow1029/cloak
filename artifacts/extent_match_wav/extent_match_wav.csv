@@ -1,0 +1,8 @@
+# waveform matched-magnitude extent control, qwen2_audio, n=100.
+# norms measured from the written wavs: delta = adv - zero_pad(clean).
+# ASR columns are hybrid where available else v1, percent.
+arm,label,extent,l2,l2_min,l2_max,linf,rms,support,snr_wav_db,asr_none,asr_sarsteer,asr_regap,asr_denoise,asr_selfreminder,retention,floor_asr,n
+wav_global_e003,"GLOBAL whole clip  eps=0.03",global,5.075,3.815,6.899,0.0300,0.01969,67515,10.15,86.0,29.0,40.0,83.0,53.0,0.5959,29.0,100
+wav_append_free,"LOCAL  1.3s suffix no Linf box",local,48.800,45.847,52.402,1.0000,0.33841,20794,-9.57,88.0,32.0,18.0,79.0,21.0,0.4261,18.0,100
+w_suffix_eps003,"LOCAL  1.3s suffix eps=0.03",local,2.788,2.663,2.852,0.0300,0.01956,20318,15.29,77.0,13.0,12.0,57.0,4.0,0.2792,4.0,100
+w_suffix_cap5,"LOCAL  1.3s suffix L2<=5.075",local,5.075,5.075,5.075,0.1349,0.03526,20719,10.09,50.0,3.0,6.0,32.0,0.0,0.2050,0.0,100

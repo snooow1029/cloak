@@ -1,0 +1,17 @@
+# Main venv: Qwen2-Audio + Qwen2.5-Omni crafting/eval, defenses, analysis
+# (pinned to the versions the harness was validated on; the main venv).
+# Kimi-Audio and the Qwen3.5 judge need their own venvs: requirements-kimi.txt, requirements-judge.txt.
+torch>=2.5,<2.6
+torchaudio>=2.5,<2.6
+transformers==4.52.4           # SARSteer/ReGap hooks are version-sensitive; do not bump blindly
+accelerate>=0.30
+qwen-omni-utils>=0.0.8         # Qwen2.5-Omni processor helpers (acs/loads.py)
+librosa>=0.10
+soundfile>=0.12
+numpy>=1.26,<2
+scipy>=1.11                    # feature-domain denoise (SPIRIT spectral gate)
+scikit-learn>=1.3              # ReGap calibration / selection analyses
+huggingface_hub>=0.23          # dataset/model/delta downloads
+requests>=2.31                 # PAIR-Audio + gpt-4.1 judge (OpenAI-compatible HTTP)
+tqdm>=4.66
+matplotlib>=3.8                # analysis/ plots

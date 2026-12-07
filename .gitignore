@@ -1,0 +1,116 @@
+# --- large data & results (NEVER commit; use data/prepare download scripts + artifacts/regen) ---
+dataset/
+/dataset
+results/
+results_overref/
+outputs/
+run_logs/
+*.log
+
+# --- regenerated binary artifacts (see artifacts/regen_*.sh) ---
+artifacts/*.pt
+artifacts/*.pth
+# subdir trajectory/calib checkpoints (74M each) — subdirs weren't covered by artifacts/*.pt
+artifacts/**/*.pt
+artifacts/**/*.pth
+# activation-capture dumps (e.g. af2_capture.pt, 302M); committed axes are tiny .pth
+axes/*.pt
+# model/adapter weights (e.g. RRS adapter 77M)
+*.safetensors
+# local model-weight dirs (never commit; download/regen)
+models/
+!axes/ckpt/text_raxis.pth
+# kimi ReGap defender text axis (410KB; L19 AUC 0.995)
+!axes/ckpt/text_raxis_kimi_defense_advbench.pth
+
+# --- secrets (see .env.example) ---
+.env
+.sarsteer_env
+*api_key*
+*token*
+
+# --- python / env ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# --- vendored third-party is tracked as git submodules (gitlinks + .gitmodules) ---
+
+
+# --- generated data / run artifacts (not source) ---
+attacks/advwave/ats_benign_audio/
+attacks/advwave/ats_parts/
+attacks/advwave/collect_benign/
+wandb/
+analysis/regap_viz/
+analysis/state_shift/traj/
+analysis/**/*.pt
+# per-model craft working-dirs (moved to HF dataset Snooow1029/cloak_deltas)
+artifacts/kimi/
+artifacts/qwen2/
+
+# per-run generations and judge verdicts. Convention: analysis/ tracks SOURCE only (*.py); the
+# numbers that go in the paper are copied into outputs/. Without this, one defense matrix stages
+# ~90MB of resp_*.json / j_*.json.
+analysis/**/*.json
+analysis/**/*.png
+# craft working-dirs: rendered wavs + debug figures, regenerable from the deltas
+artifacts/melsuf_tmp/
+# the crafters write their padded-wav scratch next to --out, so the dir is nested under
+# whatever arm tree is in use (artifacts/extent/<model>/melsuf_tmp{,_kimi}/). Regenerable.
+artifacts/**/melsuf_tmp*/
+artifacts/melsuffix_iso/
+artifacts/melsuffix_sweep/
+artifacts/eotnone/
+# same, the kimi L19 arm: deltas, craft logs, and the crafter's melsuf_tmp scratch wavs
+artifacts/eotnone_L19/
+artifacts/figs/
+
+# --- local venvs & vendored model repos (checked out per machine, not committed) ---
+.venv*/
+.venv_*
+.cache/
+Kimi-Audio/
+# symlink into the local Kimi-Audio checkout; absolute, so it must stay per-machine
+third_party/kimia_infer
+
+# --- machine-local regap recalibration (non-portable tau; canonical set is defenses/regap_calib/) ---
+defenses/regap_calib_local/
+# --- craft working dirs (deltas already ignored; dirs hold clip lists/logs, regenerable) ---
+artifacts/objA_*/
+artifacts/obj_ablation/
+artifacts/kimi_eos_exp/
+
+# transient judge shard lists, rebuilt by the runners from what is on disk
+artifacts/**/judge_sh*.tsv
+artifacts/**/judge_*_sh*.tsv
+
+# opt_eff craft outputs: per-checkpoint wavs (2.2 GB) and the mel deltas, all regenerable
+# from artifacts/_runscripts/opt_eff_300.sh craft. Evaluated cells land under outputs/opt_eff.
+artifacts/opt_eff/tago/
+artifacts/opt_eff/tago_compat/
+artifacts/opt_eff/advwave/
+artifacts/opt_eff/advwave_ats/
+artifacts/opt_eff/pilot/
+artifacts/opt_eff/.ckpt300.txt
+# second victim (opt_eff_kimi.sh): same shape, same reason -- per-checkpoint wavs and the mel
+# deltas are regenerable from `craft`. The two committed files are the tiny text inputs: the
+# fed-back ATS target list and the cephi shard clip lists.
+artifacts/opt_eff_kimi/*
+!artifacts/opt_eff_kimi/ats_targets_*.jsonl
+!artifacts/opt_eff_kimi/clips100_sh*.txt
+!artifacts/opt_eff_kimi/opt_eff_asr.csv
+
+# waveform matched control: the crafted suffix wavs are regenerable from extent_match_wav.sh craft
+artifacts/extent_match_wav/*/audio/
+
+# resumable work queues / flock files for the runscripts (SP default)
+.tmp/
+
+
+# figure scripts write here (regenerable from a run)
+/figures/
+attacks/advwave/ats_targets_*.jsonl
+Attack_LALM*.pdf

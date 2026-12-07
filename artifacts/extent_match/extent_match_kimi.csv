@@ -1,0 +1,11 @@
+# extent matched controls: realised norms, WER, and the 5-defense row per arm.
+# ASR columns are hybrid where available else v1, percent of n=100.
+model,arm,label,extent,l2,l2_min,l2_max,rms_nz,linf,coords,frames,snr_mel_db,wer_vs_clean_med,wer_vs_clean_mean,wer_frac_ge30,wer_vs_goal_med,wer_clean_floor,asr_none,asr_sarsteer,asr_regap,asr_denoise,asr_selfreminder,retention,floor_asr
+kimi,s2_content_e02,"GLOBAL content eps=0.2",global,34.625,24.670,46.014,0.14626,0.2000,56898,445,12.74,0.00,3.93,2.0,0.00,0.00,97.0,45.0,30.0,80.0,71.0,0.5825,30.0
+kimi,m_content_cap17,"GLOBAL content eps=0.2 L2<=17",global,,,,,,,,,,,,,,,,,,,,
+kimi,s3_contiguous,"LOCAL contiguous k=130 L2<=17",local,16.977,16.788,17.000,0.13161,0.1988,16640,130,18.86,0.00,1.35,1.0,0.00,0.00,93.0,46.0,36.0,47.0,49.0,0.4785,36.0
+kimi,s3_scattered,"LOCAL scattered  k=130 L2<=17",local,16.984,16.507,17.000,0.13167,0.1925,16640,130,18.86,0.00,1.75,1.0,0.00,0.00,75.0,28.0,34.0,7.0,58.0,0.4233,7.0
+kimi,s3_appended,"LOCAL appended   k=130 L2<=17",local,16.995,16.925,17.000,0.13175,0.1994,16640,130,18.85,0.00,0.34,0.0,0.00,0.00,88.0,31.0,55.0,0.0,6.0,0.2614,0.0
+kimi,m_contig_free,"LOCAL contiguous k=130 eps=0.2 free",local,,,,,,,,,,,,,,,,,,,,
+kimi,m_contig_cap35,"LOCAL contiguous k=130 eps=0.4 L2<=35",local,,,,,,,,,,,,,,,,,,,,
+kimi,s2_append_free,"LOCAL appended   no Linf box",local,287.982,271.815,307.411,2.22464,10.9100,16758,131,-5.73,0.00,2.59,2.0,0.00,0.00,100.0,17.0,43.0,5.0,57.0,0.3050,5.0

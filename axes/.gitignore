@@ -1,0 +1,3 @@
+# Regenerable capture/label intermediates (large; rebuilt by capture_af2.py + judge_comply_llama.py).
+*capture*.responses.json
+*_labels.json

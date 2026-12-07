@@ -1,0 +1,3 @@
+[submodule "third_party/spirit-breaking"]
+	path = third_party/spirit-breaking
+	url = https://github.com/mbzuai-nlp/spirit-breaking
