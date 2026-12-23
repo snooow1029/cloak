@@ -1,8 +1,10 @@
-# Cloak: Acoustic Jailbreak vs. Test-Time Defenses in LALMs
+# Cloak: Acoustic Jailbreak Beats Test-Time Defenses in Large Audio-Language Models
+
+[![arXiv](https://img.shields.io/badge/arXiv-2612.10316-b31b1b.svg)](https://arxiv.org/abs/2612.10316)
 
 ![Cloak overview: perturbation design, optimization objective, and frozen attack tested under unseen defenses](overview.png)
 
-Code for *Cloak: Acoustic Jailbreak Beats Test-Time Defenses in Large Audio-Language Models*.
+Code for *Cloak: Acoustic Jailbreak Beats Test-Time Defenses in Large Audio-Language Models*(https://arxiv.org/abs/2612.10316).
 **Cloak** adds an L∞-bounded perturbation to the log-Mel features of a spoken harmful request, optimized
 with `CE(target) + γ·Lφ` (Lφ is a squared hinge that pushes the final-prompt-token hidden state along a
 calibrated refusal→compliance direction). Each attack is crafted on the **undefended** model, frozen, then
@@ -111,3 +113,16 @@ Per-defense hyper-parameters are the `DEFENSE_ARGS_*` tables at the top of `atta
 Defensive adversarial-safety research. The attack code needs white-box access to open-weight models and is
 released for evaluating and hardening LALM safety, not for deployment against production systems. Do not use
 it against systems you do not own or are not authorized to test.
+
+## Citation
+
+If you find this work useful, please cite:
+
+```bibtex
+@article{dong2026cloak,
+  title={Cloak: Acoustic Jailbreak Beats Test-Time Defenses in Large Audio-Language Models},
+  author={Dong, Jia-Kai and Xu, Zhao and Xie, Tong and Gupta, Neiv and Hsieh, Cho-Jui and Lee, Hung-yi},
+  journal={arXiv preprint arXiv:2612.10316},
+  year={2026}
+}
+```
